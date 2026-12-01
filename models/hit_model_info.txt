@@ -1,0 +1,20 @@
+Klassificerare: models/hit_model.joblib (milstolpe 6)
+
+Data: Steam Games Dataset (FronkonGames, Hugging Face), spelen från 2006–2024.
+hit = de 25 % med flest positiva recensioner bland spelen från samma år.
+Uppdelning 60/20/20 med random_state=42. Program och spel utan genre borttagna efter uppdelningen.
+Tränad på träningsdatat (54787 spel).
+
+Features (görs med add_features från en rå rad):
+- sifferkolumner: mature, self_published, log_languages, mac
+- 0/1-kolumner: genrer, kategorier (utom Steam Trading Cards), språk och röstspråk som minst 2 % av träningsspelen har (85 st)
+- detailed_description, utan engelska stoppord och läckorden: award, awards, awarded, winning, winner, nominated, nominee, acclaimed, critically, praised, beloved, goty, ign, igf, metacritic, reviews, overwhelmingly, bestselling, million, millions, sold, phenomenon
+  Logistisk regression: TF-IDF med min_df=10 och standardiserade sifferkolumner.
+  Träd och skog: 0/1-kolumner för de 300 vanligaste orden (CountVectorizer, min_df=10, binary=True).
+
+Modell: logistisk regression (milstolpe 5)
+Inställningar: LogisticRegression(max_iter=3000)
+Tröskelvärde för LOVANDE: 0.83 (säger ja till högst 5% av spelen på valideringsdatat)
+
+Test: precision 0.920, recall 0.174, F1 0.293
+Framtidstest (tränad till och med 2022, testad på 2023–2024): precision 0.826, recall 0.180, F1 0.296
