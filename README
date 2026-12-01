@@ -1,3 +1,20 @@
-Intro till ML prjoktet
+# Blir spelet en hit? – kursprojekt
 
-data file used: https://huggingface.co/datasets/FronkonGames/steam-games-dataset/resolve/main/data/train-00000-of-00001.parquet
+Arne Moliis (jobbar ensam)
+
+## Data
+
+Ladda ner `train-00000-of-00001.parquet` från
+[Hugging Face](https://huggingface.co/datasets/FronkonGames/steam-games-dataset)
+och lägg den i mappen `data/`. Datafilen committas inte.
+
+## Notebooks
+
+Varje notebook kan köras för sig. Alla använder samma data (spelen från 2006–2024), samma definition av hit
+(topp 25 % positiva recensioner inom utgivningsåret) och samma uppdelning (60/20/20, `random_state=42`).
+
+1. `01_features_arne_moliis.ipynb` – första modellen
+2. `02_know_the_data.ipynb` – känn datat
+3. `03_regression.ipynb` – hur många recensioner?
+4. `04_classification.ipynb` – lovande eller inte?
+5. `05_pipeline.ipynb` – från rådata till svar
