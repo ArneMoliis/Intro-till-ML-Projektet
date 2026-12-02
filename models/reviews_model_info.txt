@@ -1,0 +1,17 @@
+Regressor: models/reviews_model.joblib (milstolpe 7)
+
+Data: Steam Games Dataset (FronkonGames, Hugging Face), spelen från 2006–2024.
+Uppdelning 60/20/20 med random_state=42. Program och spel utan genre borttagna efter uppdelningen.
+Målvariabel: np.log1p(positive). Svaret görs om till recensioner med np.expm1.
+Tränad på träningsdatat (54787 spel).
+
+Features (görs med add_features från en rå rad):
+- sifferkolumner: mature, self_published, log_languages, mac
+- 0/1-kolumner: genrer och kategorier (utom Steam Trading Cards) som minst 2 % av träningsspelen har (36 st)
+
+Modell: random forest (sökt)
+Inställningar: RandomForestRegressor(max_depth=10, min_samples_leaf=3, n_jobs=-1,
+                      random_state=42)
+
+Test: R² 0.343, MAE 1.523 (log-skala), medianfel 12 recensioner
+Milstolpe 3 (linjär regression) på samma testdata: R² 0.279, MAE 1.602

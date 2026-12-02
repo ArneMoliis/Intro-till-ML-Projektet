@@ -18,4 +18,5 @@ Varje notebook kan köras för sig. Alla använder samma data (spelen från 2006
 3. `03_regression.ipynb` – hur många recensioner?
 4. `04_classification.ipynb` – lovande eller inte?
 5. `05_pipeline.ipynb` – från rådata till svar
-6. `06_model_battle.ipynb` – modellkamp (sparar models/hit_model.joblib och models/hit_model_info.txt)
+6. `06_model_battle.ipynb` – modellkamp, sparar klassificeraren i `models/`
+7. `07_regression_battle.ipynb` – hur många recensioner? del 2, sparar regressorn i `models/`
